@@ -48,7 +48,27 @@ def download_and_export(out, force=False):
     out = Path(out)
     if not force and all((out / f).is_file() for f in OUT_FILES):
         log.info("Model already converted in %s", out)
+    else:
+        export(out)
+    warm_cache(out, force)
+
+
+def warm_cache(model_dir, force=False):
+    """Embed the sentences the service needs at start-up once, here, instead of at its first start."""
+    cache = HERE / "text-cache.npz"
+    if cache.is_file() and not force:
+        log.info("Text-command cache already in %s", cache)
         return
+    sys.path.insert(0, str(HERE))
+    import textcmd
+    log.info("Preparing text commands (about 3 minutes on the board)")
+    if force and cache.is_file():
+        cache.unlink()
+    textcmd.Interpreter(textcmd.Encoder(str(model_dir)), str(cache))
+    log.info("Saved %s: the service is ready about 35 s after it starts", cache)
+
+
+def export(out):
     import export_model
     with tempfile.TemporaryDirectory(dir=out.parent if out.parent.exists() else None) as tmp:
         for name in MODEL_FILES:
@@ -56,7 +76,7 @@ def download_and_export(out, force=False):
             fetch(name, tmp)
         log.info("Converting to numpy files in %s", out)
         export_model.main(tmp, str(out))
-    log.info("Done. homey_api.py finds the model there by default (config key text_model).")
+    log.info("Model ready. homey_api.py finds it there by default (config key text_model).")
 
 
 def main():

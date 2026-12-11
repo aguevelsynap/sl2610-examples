@@ -38,9 +38,10 @@ python3 homey_control_api/setup_demo.py
 ```
 
 This fetches [intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small)
-(about 470 MB) from Hugging Face and converts it to plain numpy files in
-`/home/root/sl2610-examples/models/multilingual-e5-small-numpy` (about 290 MB). It takes a few
-minutes and is needed once.
+(about 470 MB) from Hugging Face, converts it to plain numpy files in
+`/home/root/sl2610-examples/models/multilingual-e5-small-numpy` (about 290 MB), then embeds the
+sentences the service needs at start-up (`text-cache.npz`). It takes about 5 minutes on the board,
+once.
 
 ### 3. Configure
 
