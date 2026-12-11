@@ -1,0 +1,17 @@
+[Unit]
+Description=Homey Control API: REST API and voice commands for Homey SHS on SL2610
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust all paths and User for your board.
+User=root
+WorkingDirectory=/home/root/sl2610-examples/homey_control_api
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/root/sl2610-examples/.venv/bin/python /home/root/sl2610-examples/homey_control_api/homey_api.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
