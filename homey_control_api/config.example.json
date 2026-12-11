@@ -4,7 +4,7 @@
   "listen": "0.0.0.0",
   "port": 8090,
   "api_token": "",
-  "virtual_devices": true,
+  "virtual_devices": false,
   "text_enabled": true,
   "text_threads": 2,
   "text_min_score": 0.89,
